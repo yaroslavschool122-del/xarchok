@@ -1,0 +1,7 @@
+[
+  {"title": "Нічний перехоплювач", "country": "Швейцарія", "budget": 45000, "status": "done"},
+  {"title": "Тінь у пустелі", "country": "Єгипет", "budget": 120000, "status": "failed"},
+  {"title": "Крижаний код", "country": "Норвегія", "budget": 80000, "status": "done"},
+  {"title": "Токійський експрес", "country": "Японія", "budget": 95000, "status": "done"},
+  {"title": "Операція Фантом", "country": "Бразилія", "budget": 60000, "status": "failed"}
+]
