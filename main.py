@@ -18,3 +18,4 @@ with tab3:
         
         # 4. Виведення результату
         st.success(f"{celsius} °C = {fahrenheit:.2f} °F")
+Remove-Item -Recurse -Force C:\Users\grokh\.git
