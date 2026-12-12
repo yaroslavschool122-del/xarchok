@@ -1,30 +1,48 @@
 import streamlit as st
 
-# 1. Знайдіть створення вкладок і додайте третю (tab3)
-# Залиште ваші попередні назви для перших двох вкладок замість "Вкладка 1" та "Вкладка 2"
-tab1, tab2, tab3 = st.tabs(["Вкладка 1", "Вкладка 2", "🔗 Корисні посилання"])
+# Настройка страницы
+st.set_page_config(page_title="Мой сайт", page_icon="🚀", layout="centered")
 
-with tab1:
-    # Ваш попередній код для першої вкладки
-    pass
+st.title("🚀 Мой первый сайт на Streamlit")
 
-with tab2:
-    # Ваш попередній код для другої вкладки
-    pass
+# --- СПИСОК ЛЮБИМЫХ ПРЕДМЕТОВ ---
+# Ты можешь менять, добавлять или удалять предметы прямо в этом списке!
+favorite_subjects = [
+    "Информатика 💻",
+    "Математика 📐",
+    "Физкультура ⚽",
+    "Английский язык 🇬🇧"
+]
 
-# 2. Опис вмісту третьої вкладки
-with tab3:
-    st.subheader("Мої улюблені навчальні сайти та ігри")
-    
-    # Створюємо дві колонки
-    col1, col2 = st.columns(2)
-    
-    # Перша колонка (мінімум 2 посилання)
-    with col1:
-        st.markdown("🐍 [Python.org — Офіційна документація](https://python.org)")
-        st.markdown("🎈 [Streamlit — Документація фреймворку](https://streamlit.io)")
-        
-    # Друга колонка (мінімум 2 посилання)
-    with col2:
-        st.markdown("🧩 [Codewars — Задачі з програмування](https://codewars.com)")
-        st.markdown("🎮 [CheckiO — Навчальна гра на Python](https://checkio.org)")
+st.header("📚 Мои любимые предметы")
+for subject in favorite_subjects:
+    st.write(f"- {subject}")
+
+st.divider() # Разделительная линия
+
+# --- КАЛЬКУЛЯТОР ---
+st.header("🧮 Калькулятор")
+
+# Создаем две колонки для удобного ввода чисел
+col1, col2 = st.columns(2)
+with col1:
+    num1 = st.number_input("Первое число", value=0.0, step=1.0)
+with col2:
+    num2 = st.number_input("Второе число", value=0.0, step=1.0)
+
+# Выбор действия
+operation = st.selectbox("Выбери действие", ["Сложение (+)", "Вычитание (-)", "Умножение (*)", "Деление (/)"])
+
+# Кнопка и расчет результата
+if st.button("Посчитать"):
+    if operation == "Сложение (+)":
+        st.success(f"Результат: {num1 + num2}")
+    elif operation == "Вычитание (-)":
+        st.success(f"Результат: {num1 - num2}")
+    elif operation == "Умножение (*)":
+        st.success(f"Результат: {num1 * num2}")
+    elif operation == "Деление (/)":
+        if num2 != 0:
+            st.success(f"Результат: {num1 / num2}")
+        else:
+            st.error("Ошибка: на ноль делить нельзя!")
