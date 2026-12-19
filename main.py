@@ -1,32 +1,38 @@
 import streamlit as st
+import cv2
+import numpy as np
+from PIL import Image
+import io
 
-# 1. Налаштування сторінки
-st.set_page_config(page_title="Smart Photo Editor", layout="wide")
+st.set_page_config(page_title="Smart Photo editor", layout='wide')
+st.title('Smart photo Editor')
+st.write('Upload you photo')
 
-# 2. Заголовок та опис
-st.title("Smart Photo Editor 🎨")
-st.write("Зручний вебзастосунок для швидкого редагування та застосування фільтрів до ваших фотографій.")
+st.sidebar.header('Filter Settings')
+uploaded_file = st.sidebar.file_uploader('Choose the photo...', type=['jpg', 'jpeg', 'png'])
 
-# 3. Бічна панель (Sidebar)
-st.sidebar.header("Налаштування фільтрів")
-selected_filter = st.sidebar.selectbox(
-    "Оберіть фільтр:",
-    ["Оригінал", "Чорно-білий", "Сепія", "Розмиття", "Підвищення різкості", "Інверсія кольорів"]
-)
+if uploaded_file is not None:
+    image = Image.open(uploaded_file)
+    img_array = np.array(image)
 
-# Кнопка завантаження (зазначена в блоці «Очікуваний результат»)
-st.sidebar.file_uploader("Завантажити фотографію", type=["jpg", "jpeg", "png"])
+    col1, col2 = st.columns(2)
 
-# 4. Відображення фотографій у двох колонках
-# Вкажіть назву вашого файлу з фотографією (покладіть його в папку з main.py)
-image_path = "photo.png"
+    with col1:
+        st.subheader('Original photo')
+        st.image(img_array, use_container_width=True)
 
-col1, col2 = st.columns(2)
+    filter_option = st.sidebar.selectbox(
+        'Choose the filter:',
+        ["Original", 'White-Black',
+         'Blur', 'Saturation',
+         'Contrast', 'Inversion'])
 
-with col1:
-    st.subheader("Оригінальне фото")
-    st.image(image_path, use_container_width=True)
+    processed_img = img_array.copy()
 
-with col2:
-    st.subheader("Оброблене фото")
-    st.image(image_path, use_container_width=True)
+    if filter_option == 'White-Black':
+        gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
+        processed_img = cv2.cvtColor(gray, cv2.COLOR_GRAY2RGB)
+
+    with col2:
+        st.subheader('Filtered photo')
+        st.image(processed_img)
