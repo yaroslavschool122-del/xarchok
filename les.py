@@ -4,15 +4,15 @@ import os
 
 st.set_page_config(page_title="Карточки с фото", layout="wide")
 
-# 1. Имена для 4 карточек (поменяй 1-е и 4-е имя прямо здесь)
-default_names = ["Гомосучка", "Некита Гейманиць", "Никита Дуб", "Ярик Гроховский"]
+# 1. Имена для 4 карточек
+default_names = ["Гомосучка", "Некита Гейманиць", "Никита Дуб", "Ярослав Гроховський"]
 
-# 2. Названия 4 картинок из твоей папки слева
+# 2. Списки картинок для каждой из 4 колонок (новые фото уже добавлены)
 images = [
-    "photo_2026-12-22_10-33-03.jpg",
-    "IMG_2768.jpg",
-    "IMG_20261205_215312_375.jpg",
-    "photo_2026-12-22_10-37-52.jpg"
+    ["photo_2026-12-22_10-33-03.jpg"],                           # 1-я колонка
+    ["IMG_2768.jpg", "photo_2026-12-22_10-47-26.jpg"],           # 2-я колонка
+    ["IMG_20261205_215312_375.jpg", "photo_2026-12-22_10-47-31.jpg"], # 3-я колонка
+    ["photo_2026-12-22_10-37-52.jpg"]                            # 4-я колонка
 ]
 
 # --- Боковая панель с паролем только для тебя ---
@@ -29,7 +29,7 @@ if password == "1987":
 else:
     names = default_names
 
-# --- Основной экран (4 колонки в ряд) ---
+# --- Основной экран (4 колонки) ---
 st.title("Галерея с именами")
 
 columns = st.columns(4)
@@ -37,9 +37,10 @@ columns = st.columns(4)
 for i in range(4):
     with columns[i]:
         st.subheader(names[i])
-        if os.path.exists(images[i]):
-            img = Image.open(images[i])
-            img_fixed = ImageOps.fit(img, (600, 600), Image.Resampling.LANCZOS)
-            st.image(img_fixed, width="stretch")
-        else:
-            st.warning(f"Файл {images[i]} не найден")
+        for img_name in images[i]:
+            if os.path.exists(img_name):
+                img = Image.open(img_name)
+                img_fixed = ImageOps.fit(img, (600, 600), Image.Resampling.LANCZOS)
+                st.image(img_fixed, width="stretch")
+            else:
+                st.warning(f"Добавь файл {img_name}")
