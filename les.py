@@ -4,14 +4,15 @@ import os
 
 st.set_page_config(page_title="Карточки с фото", layout="wide")
 
-# 1. Имена (меняй прямо здесь)
-default_names = ["Гомосучка", "Некита Гейманиць", "Никита Дуб"]
+# 1. Имена для 4 карточек (поменяй 1-е и 4-е имя прямо здесь)
+default_names = ["Гомосучка", "Некита Гейманиць", "Никита Дуб", "Ярик Гроховский"]
 
-# 2. Названия картинок из папки (первая уже обновлена)
+# 2. Названия 4 картинок из твоей папки слева
 images = [
     "photo_2026-12-22_10-33-03.jpg",
     "IMG_2768.jpg",
-    "IMG_20261205_215312_375.jpg"
+    "IMG_20261205_215312_375.jpg",
+    "photo_2026-12-22_10-37-52.jpg"
 ]
 
 # --- Боковая панель с паролем только для тебя ---
@@ -23,17 +24,17 @@ if password == "1987":
     name1 = st.sidebar.text_input("Имя 1", value=default_names[0])
     name2 = st.sidebar.text_input("Имя 2", value=default_names[1])
     name3 = st.sidebar.text_input("Имя 3", value=default_names[2])
-    names = [name1, name2, name3]
+    name4 = st.sidebar.text_input("Имя 4", value=default_names[3])
+    names = [name1, name2, name3, name4]
 else:
     names = default_names
 
-# --- Основной экран ---
+# --- Основной экран (4 колонки в ряд) ---
 st.title("Галерея с именами")
 
-col1, col2, col3 = st.columns(3)
-columns = [col1, col2, col3]
+columns = st.columns(4)
 
-for i in range(3):
+for i in range(4):
     with columns[i]:
         st.subheader(names[i])
         if os.path.exists(images[i]):
